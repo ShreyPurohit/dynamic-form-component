@@ -1,6 +1,6 @@
 # Moving from version 1 to 2
 
-Version 2 is a redesign, so version 1 forms need changes. You can stay on version 1 with `npm install dynamic-form-component@1`.
+Version 2 is a redesign, so version 1 forms need changes. To stay on version 1, run `npm install --save-exact dynamic-form-component@1.1.4`. Keep the exact version: `@1` and `^1.1.4` install 1.1.22, which is an older release despite its higher number.
 
 ## Install
 

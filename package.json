@@ -1,6 +1,6 @@
 {
   "name": "dynamic-form-component",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "React forms from plain data: typed, accessible, with your own components, and the same validation on your server. Built on react-hook-form.",
   "keywords": [
     "react",
@@ -17,7 +17,7 @@
     "typescript",
     "accessibility"
   ],
-  "homepage": "https://github.com/ShreyPurohit/dynamic-form-component#readme",
+  "homepage": "https://shreypurohit.github.io/dynamic-form-component/",
   "bugs": {
     "url": "https://github.com/ShreyPurohit/dynamic-form-component/issues"
   },

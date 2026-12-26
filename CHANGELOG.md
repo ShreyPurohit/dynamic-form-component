@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.0.1
+
+No code changes.
+
+- The npm homepage now links to the playground.
+- The migration guide names the right version for staying on version 1. `@1` installs 1.1.22, which is older than 1.1.4.
+
 ## 2.0.0
 
 A redesign. See [MIGRATION.md](MIGRATION.md) for how to upgrade from 1.x.
