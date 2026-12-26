@@ -1,0 +1,8 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "strict": false,
+    "paths": { "dynamic-form-component": ["../../dist/index.d.mts"] }
+  },
+  "include": ["."]
+}
