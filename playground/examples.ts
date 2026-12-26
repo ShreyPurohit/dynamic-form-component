@@ -7,14 +7,12 @@ export const examples: Record<string, readonly Field[]> = {
       label: "Full name",
       type: "text",
       required: true,
-      autoComplete: "name",
     },
     {
       name: "email",
       label: "Email",
       type: "email",
       required: true,
-      autoComplete: "email",
     },
     {
       name: "session",

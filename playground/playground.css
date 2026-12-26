@@ -1,135 +1,286 @@
-/* A carbonless form set: canary definition, white form, pink copy, on a steel desk. */
+/* A pine-green band with one large workbench lying across its lower edge. */
 :root {
-  --desk: #c9d3d6;
-  --ink: #1b2559;
-  --canary: #ffef9f;
-  --white: #ffffff;
-  --pink: #ffd0da;
-  --rule: #6b7396;
+  --pine: #0f3a33;
+  --pine-deep: #0a2a25;
+  --leaf: #0b7a5f;
+  --mint: #c9f2de;
+  --apricot: #ffc48a;
+  --page: #edf4f1;
+  --ink: #14302b;
+  --mono: "JetBrains Mono Variable", ui-monospace, Consolas, monospace;
+  --edge: clamp(1rem, 4vw, 3.5rem);
 }
 * {
   box-sizing: border-box;
 }
 body {
   margin: 0;
-  padding: clamp(1rem, 3vw, 2.5rem);
-  background: var(--desk);
+  background: var(--page);
   color: var(--ink);
   font:
-    1rem/1.5 "Public Sans Variable",
+    1rem/1.5 "Schibsted Grotesk Variable",
     system-ui,
     sans-serif;
 }
 header {
-  max-width: 46rem;
-  margin-bottom: 2rem;
+  padding: 1.5rem var(--edge) 13rem;
+  background: var(--pine);
+  color: #fff;
+}
+header > * {
+  max-width: 84rem;
+  margin-inline: auto;
+}
+main,
+footer {
+  max-width: calc(84rem + 2 * var(--edge));
+  margin-inline: auto;
+}
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.75rem;
+  align-items: baseline;
+  margin-bottom: clamp(2.5rem, 7vw, 4.5rem);
+}
+nav strong {
+  margin-right: auto;
+  font-size: 1.0625rem;
+}
+nav a {
+  padding-block: 0.25rem;
+  color: var(--mint);
+  text-decoration: none;
+}
+nav a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
 }
 h1 {
-  margin: 0 0 0.75rem;
-  font-size: clamp(1.75rem, 4vw, 2.75rem);
-  font-weight: 800;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
+  margin-block: 0 1rem;
+  font-size: clamp(2.5rem, 6.5vw, 4.75rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.035em;
   text-wrap: balance;
 }
-header p {
+/* Text blocks keep the page's left edge while limiting their line length. */
+header > p {
+  padding-right: max(0rem, 100% - 38rem);
+  margin-block: 0 1.75rem;
+  color: var(--mint);
+  font-size: 1.1875rem;
+}
+.install {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 1.25rem;
-  margin: 0 0 0.5rem;
-}
-a {
-  color: inherit;
-}
-code,
-pre,
-.definition textarea {
-  font-family: ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
-  font-size: 0.875rem;
-}
-main {
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, 0.8fr);
-  align-items: start;
-}
-.sheet {
-  padding: 1.5rem;
-}
-/* Each copy lies slightly lower than the one before, like a fanned-out pad. */
-.definition {
-  background: var(--canary);
-  display: grid;
-  gap: 1rem;
-}
-.form {
-  background: var(--white);
-  margin-top: 1.25rem;
-}
-.copy {
-  background: var(--pink);
-  margin-top: 2.5rem;
-}
-h2 {
-  margin: 0 0 1rem;
-  font-size: 1.25rem;
-  line-height: 1.2;
-}
-.definition h2 {
-  margin: 0;
-}
-.definition label {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 0.75rem;
+  gap: 0.75rem;
   align-items: center;
-  font-weight: 600;
 }
-.definition select {
-  min-height: 2.5rem;
-  padding: 0 0.5rem;
-  border: 1px solid var(--ink);
-  background: transparent;
-  color: inherit;
-  font: inherit;
-}
-.definition textarea {
-  width: 100%;
-  height: min(60vh, 38rem);
-  padding: 0.75rem;
-  border: 1px solid var(--ink);
-  background: transparent;
-  color: inherit;
-  line-height: 1.5;
-  resize: vertical;
-}
-.definition p,
-.copy p {
-  margin: 0;
+.install code {
+  min-width: 0;
+  padding: 0.6875rem 1rem;
+  border-radius: 8px;
+  background: var(--pine-deep);
+  font: 0.875rem/1.5 var(--mono);
   overflow-wrap: anywhere;
 }
-pre {
+.install button {
+  flex: none;
+  min-width: 5.5rem;
+  min-height: 2.75rem;
+  border: 0;
+  border-radius: 8px;
+  background: var(--mint);
+  color: var(--pine-deep);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.install button:hover {
+  background: #fff;
+}
+main {
+  margin-top: -10rem;
+  padding-inline: var(--edge);
+}
+.examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+.examples button {
+  min-height: 2.5rem;
+  padding: 0 1rem;
+  border: 1px solid rgb(201 242 222 / 45%);
+  border-radius: 999px;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+.examples button:hover {
+  border-color: var(--mint);
+}
+.examples button[aria-pressed="true"] {
+  border-color: #fff;
+  background: #fff;
+  color: var(--pine);
+  font-weight: 600;
+}
+.workbench {
+  display: grid;
+  grid-template:
+    "editor preview" auto
+    "result preview" 1fr
+    / minmax(0, 1.25fr) minmax(0, 1fr);
+  overflow: hidden;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow:
+    0 1px 2px rgb(10 42 37 / 12%),
+    0 24px 60px -16px rgb(10 42 37 / 38%);
+}
+.editor,
+.result {
+  background: var(--pine-deep);
+  color: #dcece6;
+}
+.editor {
+  grid-area: editor;
+  min-width: 0;
+}
+.preview {
+  grid-area: preview;
+  padding: 1.75rem clamp(1.25rem, 3vw, 2.25rem) 2.25rem;
+}
+.result {
+  grid-area: result;
+  min-width: 0;
+  padding: 1.25rem 1.5rem 1.75rem;
+  border-top: 1px solid rgb(201 242 222 / 18%);
+}
+h2 {
   margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+.editor h2 {
+  padding: 1.25rem 1.5rem 0.75rem;
+}
+.result h2 {
+  margin-bottom: 0.75rem;
+}
+.preview h2 {
+  margin-bottom: 1.5rem;
+  font-size: 1.625rem;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+/* The textarea lies on top of the coloured text, and both grow together. */
+.code {
+  display: grid;
+  max-height: 34rem;
+  overflow: auto;
+  scrollbar-color: rgb(201 242 222 / 35%) transparent;
+}
+.code > * {
+  grid-area: 1 / 1;
+  min-width: 100%;
+  margin: 0;
+  padding: 0.25rem 1.5rem 1rem;
+  border: 0;
+  font: 0.8125rem/1.75 var(--mono);
+  font-variant-ligatures: none;
+  tab-size: 2;
+  white-space: pre;
+}
+.code textarea {
+  overflow: hidden;
+  background: transparent;
+  color: transparent;
+  caret-color: #fff;
+  resize: none;
+}
+.code textarea::selection {
+  background: rgb(201 242 222 / 28%);
+}
+.code textarea:focus {
+  outline: none;
+}
+.code:focus-within {
+  outline: 2px solid var(--mint);
+  outline-offset: -2px;
+}
+.token-key {
+  color: #8fdcc0;
+}
+.token-string {
+  color: var(--apricot);
+}
+.token-literal {
+  color: #f7a8c4;
+}
+.editor p,
+.result p {
+  margin: 0;
+  color: #a9c9be;
+  font-size: 0.9375rem;
+  overflow-wrap: anywhere;
+}
+.editor p {
+  padding: 0.75rem 1.5rem 1.25rem;
+}
+.editor p[data-problem] {
+  color: #ffb9a8;
+}
+.result pre {
+  margin: 0;
+  font: 0.8125rem/1.75 var(--mono);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
-:focus-visible {
-  outline: 2px solid var(--ink);
-  outline-offset: 2px;
+.preview .df-form {
+  --df-accent: var(--leaf);
+  --df-border: #7d918b;
+  --df-muted: #52675f;
 }
-.form .df-form {
-  --df-accent: var(--ink);
-  --df-border: var(--rule);
-  --df-radius: 2px;
+footer {
+  padding: 2.5rem var(--edge) 3.5rem;
 }
-@media (max-width: 60rem) {
-  main {
-    grid-template-columns: minmax(0, 1fr);
+footer p {
+  margin: 0;
+}
+footer a {
+  color: var(--leaf);
+  font-weight: 600;
+  text-underline-offset: 0.2em;
+}
+:is(a, .install button, .examples button):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+@media (max-width: 56rem) {
+  .workbench {
+    grid-template:
+      "editor" auto
+      "preview" auto
+      "result" auto
+      / minmax(0, 1fr);
   }
-  .form,
-  .copy {
-    margin-top: 0;
+  .code {
+    max-height: 20rem;
   }
-  .definition textarea {
-    height: 40vh;
+}
+@media (max-width: 34rem) {
+  nav strong {
+    width: 100%;
+  }
+  .install {
+    align-items: stretch;
+  }
+  .install code {
+    font-size: 0.8125rem;
   }
 }

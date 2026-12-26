@@ -1,4 +1,5 @@
-import "@fontsource-variable/public-sans";
+import "@fontsource-variable/jetbrains-mono";
+import "@fontsource-variable/schibsted-grotesk";
 import {
   DynamicForm,
   FieldConfigError,
@@ -9,10 +10,12 @@ import { StrictMode, useState } from "react";
 import { createRoot } from "react-dom/client";
 import "../src/styles.css";
 import { examples } from "./examples";
+import { formatJson, Highlighted } from "./json";
 import "./playground.css";
 
+const INSTALL = "npm install dynamic-form-component react-hook-form";
+const REPO = "https://github.com/ShreyPurohit/dynamic-form-component";
 const names = Object.keys(examples);
-const toJson = (name: string) => JSON.stringify(examples[name], null, 2);
 
 const read = (
   json: string,
@@ -25,9 +28,28 @@ const read = (
   }
 };
 
-function Playground() {
+function Install() {
+  const [copied, setCopied] = useState(false);
+  return (
+    <div className="install">
+      <code>{INSTALL}</code>
+      <button
+        type="button"
+        onClick={async () => {
+          await navigator.clipboard.writeText(INSTALL);
+          setCopied(true);
+          setTimeout(() => setCopied(false), 2000);
+        }}
+      >
+        <span aria-live="polite">{copied ? "Copied" : "Copy"}</span>
+      </button>
+    </div>
+  );
+}
+
+function Workbench() {
   const [example, setExample] = useState(names[0]!);
-  const [json, setJson] = useState(() => toJson(names[0]!));
+  const [json, setJson] = useState(() => formatJson(examples[names[0]!]));
   const [form, setForm] = useState(() => ({
     fields: examples[names[0]!]!,
     version: 0,
@@ -46,74 +68,101 @@ function Playground() {
   };
 
   return (
-    <>
-      <header>
-        <h1>Describe a form in JSON. Get a working React form.</h1>
-        <p>
-          Edit the yellow sheet and fill in the white one. The pink copy is what
-          your code receives.
-        </p>
-        <p>
-          <code>npm install dynamic-form-component react-hook-form</code>
-          <a href="https://github.com/ShreyPurohit/dynamic-form-component#readme">
-            Read the docs
-          </a>
-        </p>
-      </header>
-      <main>
-        <section className="sheet definition" aria-labelledby="definition">
-          <h2 id="definition">Definition</h2>
-          <label>
-            Example
-            <select
-              value={example}
-              onChange={(event) => {
-                setExample(event.target.value);
-                edit(toJson(event.target.value));
-              }}
-            >
-              {names.map((name) => (
-                <option key={name}>{name}</option>
-              ))}
-            </select>
-          </label>
-          <textarea
-            aria-label="Form definition in JSON"
-            aria-describedby="problem"
-            aria-invalid={problem ? true : undefined}
-            spellCheck={false}
-            value={json}
-            onChange={(event) => edit(event.target.value)}
-          />
-          <p id="problem" role="status">
-            {problem ?? "The form is up to date."}
+    <main>
+      <div className="examples" role="group" aria-label="Examples">
+        {names.map((name) => (
+          <button
+            key={name}
+            type="button"
+            aria-pressed={name === example}
+            onClick={() => {
+              setExample(name);
+              edit(formatJson(examples[name]));
+            }}
+          >
+            {name}
+          </button>
+        ))}
+      </div>
+      <div className="workbench">
+        <section className="editor" aria-labelledby="editor">
+          <h2 id="editor">Fields</h2>
+          <div className="code">
+            <pre aria-hidden="true">
+              <Highlighted json={json} />
+              {"\n"}
+            </pre>
+            <textarea
+              aria-label="Fields in JSON"
+              aria-describedby="problem"
+              aria-invalid={problem ? true : undefined}
+              autoCapitalize="off"
+              autoComplete="off"
+              spellCheck={false}
+              wrap="off"
+              value={json}
+              onChange={(event) => edit(event.target.value)}
+            />
+          </div>
+          <p id="problem" role="status" data-problem={problem ? "" : undefined}>
+            {problem ?? "Edit anything. The form updates as you type."}
           </p>
         </section>
-        <section className="sheet form" aria-labelledby="form">
-          <h2 id="form">{example}</h2>
+        <section className="preview" aria-labelledby="preview">
+          <h2 id="preview">{example}</h2>
           <DynamicForm
             key={form.version}
             fields={form.fields}
             onSubmit={(submitted) => setData(submitted)}
           />
         </section>
-        <section className="sheet copy" aria-labelledby="copy">
-          <h2 id="copy">Submitted data</h2>
+        <section className="result" aria-labelledby="result">
+          <h2 id="result">Submitted data</h2>
           <div role="status">
             {data === undefined ? (
-              <p>Submit the form to get your copy.</p>
+              <p>Fill in the form and submit it to see what your code gets.</p>
             ) : (
-              <pre>{JSON.stringify(data, null, 2)}</pre>
+              <pre>
+                <Highlighted json={formatJson(data)} />
+              </pre>
             )}
           </div>
         </section>
-      </main>
+      </div>
+    </main>
+  );
+}
+
+function Page() {
+  return (
+    <>
+      <header>
+        <nav aria-label="Project">
+          <strong>dynamic-form-component</strong>
+          <a href={`${REPO}#readme`}>Docs</a>
+          <a href={REPO}>GitHub</a>
+          <a href="https://www.npmjs.com/package/dynamic-form-component">npm</a>
+        </nav>
+        <h1>React forms from plain data</h1>
+        <p>
+          List your fields as JSON or TypeScript. Get an accessible form, typed
+          results, and the same checks on your server.
+        </p>
+        <Install />
+      </header>
+      <Workbench />
+      <footer>
+        <p>
+          Works with React 18 and 19, and with your own components.{" "}
+          <a href={`${REPO}#your-own-components`}>See how to plug them in</a>
+        </p>
+      </footer>
     </>
   );
 }
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <Playground />
+    <Page />
   </StrictMode>,
 );

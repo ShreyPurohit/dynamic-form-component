@@ -10,12 +10,17 @@
   --df-border: #858d9b;
   --df-background: transparent;
   --df-error: #b3261e;
-  --df-radius: 6px;
+  --df-radius: 8px;
   --df-gap: 1.25rem;
+  /* Derived from the accent, so they follow your brand. */
+  --df-tint: color-mix(in srgb, var(--df-accent) 9%, transparent);
+  --df-ring: color-mix(in srgb, var(--df-accent) 28%, transparent);
+  --df-line: color-mix(in srgb, var(--df-border) 45%, transparent);
 
   display: grid;
   gap: var(--df-gap);
   color: var(--df-text);
+  line-height: 1.5;
 }
 :where(.df-field) {
   display: grid;
@@ -26,18 +31,18 @@
   padding: 0;
   border: 0;
 }
-:where(.df-field[data-type="group"], .df-field[data-type="list"]) {
-  gap: var(--df-gap);
-}
 :where(.df-label) {
   padding: 0;
+  font-size: 0.9375em;
   font-weight: 600;
 }
 :where(legend.df-label) {
   margin-bottom: 0.375rem;
 }
 :where(.df-option .df-label) {
+  font-size: inherit;
   font-weight: inherit;
+  cursor: pointer;
 }
 :where(.df-required) {
   color: var(--df-error);
@@ -51,32 +56,62 @@
 }
 :where(.df-error) {
   color: var(--df-error);
+  font-weight: 500;
 }
+:where(.df-form-error) {
+  padding: 0.75rem 1rem;
+  border-radius: var(--df-radius);
+  background: color-mix(in srgb, var(--df-error) 9%, transparent);
+}
+
+/* Inputs */
 :where(.df-input) {
   box-sizing: border-box;
   width: 100%;
-  min-height: 2.5rem;
-  padding: 0.5rem 0.75rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.875rem;
   border: 1px solid var(--df-border);
   border-radius: var(--df-radius);
-  background: var(--df-background);
+  background-color: var(--df-background);
   color: inherit;
   font: inherit;
 }
+:where(.df-input)::placeholder {
+  color: var(--df-muted);
+  opacity: 1;
+}
 :where(textarea.df-input) {
   resize: vertical;
+}
+:where(select.df-input) {
+  appearance: none;
+  padding-inline-end: 2.5rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' stroke='%23787f8c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+  background-position: right 0.75rem center;
+  background-size: 1rem;
+  background-repeat: no-repeat;
+}
+:where(select.df-input:dir(rtl)) {
+  background-position-x: 0.75rem;
+}
+:where(.df-input:hover:not(:disabled)) {
+  border-color: var(--df-accent);
 }
 :where(.df-input[aria-invalid="true"]) {
   border-color: var(--df-error);
 }
 :where(.df-input:disabled) {
   opacity: 0.65;
+  cursor: not-allowed;
 }
+
+/* Checkboxes and radio buttons */
 :where(.df-option) {
   display: flex;
   gap: 0.625rem;
   align-items: center;
   min-height: 1.75rem;
+  cursor: pointer;
 }
 :where(.df-check) {
   flex: none;
@@ -84,31 +119,65 @@
   height: 1.125rem;
   margin: 0;
   accent-color: var(--df-accent);
+  cursor: inherit;
 }
-:where(.df-password) {
-  display: flex;
+:where([data-type="radio"], [data-type="checkboxes"]):where(.df-field) {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
   gap: 0.5rem;
 }
-:where(.df-password .df-button) {
-  flex: none;
+:where([data-type="radio"], [data-type="checkboxes"]) > :where(p) {
+  grid-column: 1 / -1;
+}
+:where([data-type="radio"], [data-type="checkboxes"]) > :where(.df-option) {
+  box-sizing: border-box;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.875rem;
+  border: 1px solid var(--df-border);
+  border-radius: var(--df-radius);
+}
+:where([data-type="radio"], [data-type="checkboxes"])
+  > :where(.df-option:hover, .df-option:has(:checked)) {
+  border-color: var(--df-accent);
+}
+:where([data-type="radio"], [data-type="checkboxes"])
+  > :where(.df-option:has(:checked)) {
+  background: var(--df-tint);
+}
+:where([data-type="radio"], [data-type="checkboxes"])
+  > :where(.df-option:has(:disabled)) {
+  border-color: var(--df-line);
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* Groups and lists */
+:where(.df-field[data-type="group"], .df-field[data-type="list"]) {
+  gap: var(--df-gap);
+}
+:where(.df-field[data-type="group"], .df-field[data-type="list"])
+  > :where(legend) {
+  font-size: 1.0625em;
 }
 :where(.df-rows) {
   display: grid;
-  gap: var(--df-gap);
+  gap: 0.75rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 :where(.df-row) {
   display: grid;
-  gap: var(--df-gap);
-  padding-inline-start: 1rem;
-  border-inline-start: 2px solid var(--df-border);
+  gap: 1rem;
+  padding: 1rem;
+  border: 1px solid var(--df-line);
+  border-radius: calc(var(--df-radius) * 1.25);
 }
+
+/* Buttons */
 :where(.df-button) {
   justify-self: start;
-  min-height: 2.5rem;
-  padding: 0.5rem 1rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 1.125rem;
   border: 1px solid var(--df-border);
   border-radius: var(--df-radius);
   background: transparent;
@@ -117,22 +186,61 @@
   font-weight: 600;
   cursor: pointer;
 }
+:where(.df-button:hover) {
+  border-color: var(--df-accent);
+  background: var(--df-tint);
+}
 :where(.df-button-quiet) {
+  min-height: 2.25rem;
+  padding: 0.25rem 0.75rem;
   border-color: transparent;
   color: var(--df-accent);
+}
+:where(.df-row) > :where(.df-button-quiet) {
+  justify-self: end;
+}
+:where(.df-button-quiet:hover) {
+  border-color: transparent;
 }
 :where(.df-button-primary) {
   border-color: var(--df-accent);
   background: var(--df-accent);
   color: var(--df-accent-text);
 }
+:where(.df-button-primary:hover) {
+  background: color-mix(in srgb, var(--df-accent) 88%, black);
+}
 :where(.df-button:disabled, .df-button[aria-disabled="true"]) {
   opacity: 0.6;
   cursor: not-allowed;
 }
+:where(.df-password) {
+  position: relative;
+  display: block;
+}
+:where(.df-password .df-input) {
+  padding-inline-end: 9.5rem;
+}
+:where(.df-password .df-button) {
+  position: absolute;
+  inset-block: 0.25rem;
+  inset-inline-end: 0.25rem;
+  font-size: 0.875em;
+}
+
 :where(.df-input, .df-check, .df-button):where(:focus-visible) {
+  border-color: var(--df-accent);
   outline: 2px solid var(--df-accent);
-  outline-offset: 2px;
+  outline-offset: 1px;
+  box-shadow: 0 0 0 5px var(--df-ring);
+}
+@media (prefers-reduced-motion: no-preference) {
+  :where(.df-input, .df-button, .df-option) {
+    transition:
+      border-color 120ms,
+      background-color 120ms,
+      box-shadow 120ms;
+  }
 }
 @media (prefers-color-scheme: dark) {
   :where(.df-form[data-theme="auto"]) {
@@ -141,5 +249,6 @@
     --df-muted: #a9b1bf;
     --df-border: #7c8595;
     --df-error: #ffb4ab;
+    color-scheme: dark;
   }
 }
