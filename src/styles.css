@@ -1,0 +1,145 @@
+/*
+ * Optional look for the default markup. Every rule has zero specificity
+ * (:where), so any class of yours wins. Change the variables to restyle.
+ */
+:where(.df-form) {
+  --df-accent: #2456c5;
+  --df-accent-text: #fff;
+  --df-text: inherit;
+  --df-muted: #5a6270;
+  --df-border: #858d9b;
+  --df-background: transparent;
+  --df-error: #b3261e;
+  --df-radius: 6px;
+  --df-gap: 1.25rem;
+
+  display: grid;
+  gap: var(--df-gap);
+  color: var(--df-text);
+}
+:where(.df-field) {
+  display: grid;
+  gap: 0.375rem;
+  align-content: start;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+:where(.df-field[data-type="group"], .df-field[data-type="list"]) {
+  gap: var(--df-gap);
+}
+:where(.df-label) {
+  padding: 0;
+  font-weight: 600;
+}
+:where(legend.df-label) {
+  margin-bottom: 0.375rem;
+}
+:where(.df-option .df-label) {
+  font-weight: inherit;
+}
+:where(.df-required) {
+  color: var(--df-error);
+}
+:where(.df-description, .df-error) {
+  margin: 0;
+  font-size: 0.875em;
+}
+:where(.df-description) {
+  color: var(--df-muted);
+}
+:where(.df-error) {
+  color: var(--df-error);
+}
+:where(.df-input) {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 2.5rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--df-border);
+  border-radius: var(--df-radius);
+  background: var(--df-background);
+  color: inherit;
+  font: inherit;
+}
+:where(textarea.df-input) {
+  resize: vertical;
+}
+:where(.df-input[aria-invalid="true"]) {
+  border-color: var(--df-error);
+}
+:where(.df-input:disabled) {
+  opacity: 0.65;
+}
+:where(.df-option) {
+  display: flex;
+  gap: 0.625rem;
+  align-items: center;
+  min-height: 1.75rem;
+}
+:where(.df-check) {
+  flex: none;
+  width: 1.125rem;
+  height: 1.125rem;
+  margin: 0;
+  accent-color: var(--df-accent);
+}
+:where(.df-password) {
+  display: flex;
+  gap: 0.5rem;
+}
+:where(.df-password .df-button) {
+  flex: none;
+}
+:where(.df-rows) {
+  display: grid;
+  gap: var(--df-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+:where(.df-row) {
+  display: grid;
+  gap: var(--df-gap);
+  padding-inline-start: 1rem;
+  border-inline-start: 2px solid var(--df-border);
+}
+:where(.df-button) {
+  justify-self: start;
+  min-height: 2.5rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--df-border);
+  border-radius: var(--df-radius);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+:where(.df-button-quiet) {
+  border-color: transparent;
+  color: var(--df-accent);
+}
+:where(.df-button-primary) {
+  border-color: var(--df-accent);
+  background: var(--df-accent);
+  color: var(--df-accent-text);
+}
+:where(.df-button:disabled, .df-button[aria-disabled="true"]) {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+:where(.df-input, .df-check, .df-button):where(:focus-visible) {
+  outline: 2px solid var(--df-accent);
+  outline-offset: 2px;
+}
+@media (prefers-color-scheme: dark) {
+  :where(.df-form[data-theme="auto"]) {
+    --df-accent: #9db9ff;
+    --df-accent-text: #0d1b3d;
+    --df-muted: #a9b1bf;
+    --df-border: #7c8595;
+    --df-error: #ffb4ab;
+  }
+}

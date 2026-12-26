@@ -1,0 +1,135 @@
+/* A carbonless form set: canary definition, white form, pink copy, on a steel desk. */
+:root {
+  --desk: #c9d3d6;
+  --ink: #1b2559;
+  --canary: #ffef9f;
+  --white: #ffffff;
+  --pink: #ffd0da;
+  --rule: #6b7396;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  padding: clamp(1rem, 3vw, 2.5rem);
+  background: var(--desk);
+  color: var(--ink);
+  font:
+    1rem/1.5 "Public Sans Variable",
+    system-ui,
+    sans-serif;
+}
+header {
+  max-width: 46rem;
+  margin-bottom: 2rem;
+}
+h1 {
+  margin: 0 0 0.75rem;
+  font-size: clamp(1.75rem, 4vw, 2.75rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+header p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin: 0 0 0.5rem;
+}
+a {
+  color: inherit;
+}
+code,
+pre,
+.definition textarea {
+  font-family: ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
+  font-size: 0.875rem;
+}
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, 0.8fr);
+  align-items: start;
+}
+.sheet {
+  padding: 1.5rem;
+}
+/* Each copy lies slightly lower than the one before, like a fanned-out pad. */
+.definition {
+  background: var(--canary);
+  display: grid;
+  gap: 1rem;
+}
+.form {
+  background: var(--white);
+  margin-top: 1.25rem;
+}
+.copy {
+  background: var(--pink);
+  margin-top: 2.5rem;
+}
+h2 {
+  margin: 0 0 1rem;
+  font-size: 1.25rem;
+  line-height: 1.2;
+}
+.definition h2 {
+  margin: 0;
+}
+.definition label {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+  align-items: center;
+  font-weight: 600;
+}
+.definition select {
+  min-height: 2.5rem;
+  padding: 0 0.5rem;
+  border: 1px solid var(--ink);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+.definition textarea {
+  width: 100%;
+  height: min(60vh, 38rem);
+  padding: 0.75rem;
+  border: 1px solid var(--ink);
+  background: transparent;
+  color: inherit;
+  line-height: 1.5;
+  resize: vertical;
+}
+.definition p,
+.copy p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+pre {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+.form .df-form {
+  --df-accent: var(--ink);
+  --df-border: var(--rule);
+  --df-radius: 2px;
+}
+@media (max-width: 60rem) {
+  main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .form,
+  .copy {
+    margin-top: 0;
+  }
+  .definition textarea {
+    height: 40vh;
+  }
+}

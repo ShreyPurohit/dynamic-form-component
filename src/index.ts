@@ -1,9 +1,13 @@
-import DynamicForm from "./components/DynamicForm";
-import {
-  IFormField,
+export * from "./core";
+export { createDynamicForm, DynamicForm } from "./react/create";
+export { FormError, FormField, FormFields, SubmitButton } from "./react/fields";
+export type {
+  BuiltInControls,
+  ControlProps,
   DynamicFormProps,
-  ISubmitButtonProps,
-} from "./assets/interfaces";
-
-export default DynamicForm;
-export { IFormField, DynamicFormProps, ISubmitButtonProps };
+  FieldSlotProps,
+  Labels,
+  ListSlotProps,
+  Slots,
+  SubmitSlotProps,
+} from "./react/types";
