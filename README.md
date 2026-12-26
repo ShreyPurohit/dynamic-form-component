@@ -7,6 +7,8 @@ Describe a form as plain data. Get an accessible React form, typed submit data, 
 
 **[Try it in the playground](https://shreypurohit.github.io/dynamic-form-component/)**: edit JSON and watch the form change.
 
+![A JSON definition, the workshop booking form it creates, filled in, and the data that form submits](https://raw.githubusercontent.com/ShreyPurohit/dynamic-form-component/main/docs/demo.png)
+
 ```tsx
 import { DynamicForm } from "dynamic-form-component";
 import "dynamic-form-component/styles.css"; // optional
