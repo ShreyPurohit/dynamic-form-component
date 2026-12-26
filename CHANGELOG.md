@@ -5,7 +5,7 @@
 No code changes.
 
 - The npm homepage now links to the playground.
-- The migration guide names the right version for staying on version 1. `@1` installs 1.1.22, which is older than 1.1.4.
+- The migration guide names the last version 1 release, 1.1.4. The misnumbered 1.1.11, 1.1.21 and 1.1.22 are older and now deprecated.
 
 ## 2.0.0
 
